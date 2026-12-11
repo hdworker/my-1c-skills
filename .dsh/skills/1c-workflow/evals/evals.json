@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "skill": "1c-workflow",
+  "kind": "router",
+  "updated": "2026-11-30",
+  "triggers": [
+    {
+      "id": "wf-01",
+      "prompt": "Хочу доработать типовую конфигурацию через расширение: заимствовать форму и перехватить метод",
+      "expectedSkill": "1c-extension-strategy",
+      "why": "Сначала выбор механизма, затем цепочка CFE",
+      "expectedChain": [
+        "1c-extension-strategy",
+        "cfe-borrow",
+        "cfe-patch-method",
+        "cfe-validate"
+      ]
+    },
+    {
+      "id": "wf-02",
+      "prompt": "Пустая папка, начни проект 1С",
+      "expectedSkill": "new-init",
+      "why": "Новая или пустая папка — всегда new-init первым шагом"
+    },
+    {
+      "id": "wf-03",
+      "prompt": "Добавь в конфигурацию новый отчёт с СКД",
+      "expectedSkill": "1c-solution",
+      "why": "Разработка в исходниках — маршрут 1c-solution"
+    },
+    {
+      "id": "wf-04",
+      "prompt": "Проверь, что собралось, и залей в базу",
+      "expectedSkill": "1c-delivery",
+      "why": "Проверка и применение — маршрут 1c-delivery"
+    },
+    {
+      "id": "wf-05",
+      "prompt": "Долгая команда 1С зависла, что делать",
+      "expectedSkill": "dsh-long-operations",
+      "why": "Статус внешней команды и безопасный повтор — dsh-long-operations"
+    }
+  ],
+  "negative": [
+    {
+      "id": "wf-n1",
+      "prompt": "Провалидируй CFE",
+      "expectedSkill": "cfe-validate",
+      "why": "Операция названа явно — листовой навык напрямую, без маршрутизатора"
+    },
+    {
+      "id": "wf-n2",
+      "prompt": "Собери EPF из исходников",
+      "expectedSkill": "epf-build",
+      "why": "Явная операция сборки — epf-build напрямую"
+    },
+    {
+      "id": "wf-n3",
+      "prompt": "Сколько стоит билет на поезд",
+      "expectedSkill": null,
+      "why": "Нет 1С-артефакта — маршрутизатор не нужен"
+    },
+    {
+      "id": "wf-n4",
+      "prompt": "Продолжи цепочку: форма проверена, дальше собери EPF",
+      "expectedSkill": "epf-build",
+      "why": "Продолжение начатой цепочки — шаг уже известен"
+    },
+    {
+      "id": "wf-n5",
+      "prompt": "Как вызвать ОбщегоНазначения.ЗначенияРеквизитовОбъекта?",
+      "expectedSkill": "bsp-api",
+      "why": "Вопрос про API — bsp-api без маршрутизации"
+    }
+  ]
+}
